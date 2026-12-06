@@ -2,7 +2,7 @@
 // mappers in MyNCE/Resources/ContentStore.swift (field names, option
 // flattening, daily rotation) so web shows identical content to the app.
 
-import { db } from "./firebase.js";
+import { db } from "./firebase.js?v=4";
 import {
   collection,
   getDocs,
@@ -80,6 +80,15 @@ function mapVignette(d) {
   };
 }
 
+function mapBackground(d) {
+  return {
+    id: d.id,
+    name: d.name || "Background",
+    url: d.imageURL || d.url || "",
+    order: Number.isInteger(d.order) ? d.order : 0,
+  };
+}
+
 function mapResource(d) {
   const kind = String(d.kind || d.type || "link").toLowerCase();
   return {
@@ -140,17 +149,19 @@ export const Content = {
   dailyLessons: [],
   vignettes: [],
   resources: [],
+  backgrounds: [],
   loaded: false,
 };
 
 export async function loadAllContent() {
-  const [qq, dq, quotes, lessons, vigs, res] = await Promise.all([
+  const [qq, dq, quotes, lessons, vigs, res, bgs] = await Promise.all([
     readAll("quizQuestions"),
     readAll("dailyQuestions"),
     readAll("dailyQuotes"),
     readAll("dailyLessons"),
     readAll("vignettes"),
     readAll("resources"),
+    readAll("backgrounds").catch(() => []),
   ]);
   Content.quizQuestions = qq.map((d) => mapQuestion(d, "domain"));
   Content.dailyQuestions = dq.map((d) => mapQuestion(d, "category"));
@@ -158,6 +169,7 @@ export async function loadAllContent() {
   Content.dailyLessons = lessons.map(mapLesson);
   Content.vignettes = vigs.map(mapVignette).sort((a, b) => a.order - b.order);
   Content.resources = res.map(mapResource).sort((a, b) => a.order - b.order);
+  Content.backgrounds = bgs.map(mapBackground).filter((b) => b.url).sort((a, b) => a.order - b.order);
   Content.loaded = true;
   return Content;
 }

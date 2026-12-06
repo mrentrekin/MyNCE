@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="css/app.css?v=2" />
+<link rel="stylesheet" href="css/app.css?v=6" />
 </head>
 <body>
   <div id="bg" class="photo"></div>
@@ -17,26 +17,59 @@
   <!-- Boot spinner -->
   <div id="boot" class="spinner"></div>
 
-  <!-- Welcome / auth gate -->
+  <!-- Welcome / landing + auth gate -->
   <section id="welcome" class="hidden">
-   <div class="welcome-frame">
-    <div class="wordmark">My<i>NCE</i></div>
-    <div class="tagline">Your journey toward licensure starts here.</div>
-    <div class="auth-card glass">
-      <div class="auth-tabs">
-        <button class="auth-tab sel" data-mode="signin">Sign in</button>
-        <button class="auth-tab" data-mode="signup">Sign up</button>
+    <div class="landing">
+      <header class="landing-top">
+        <div class="wordmark">My<i>NCE</i></div>
+        <nav class="landing-tabs" id="landing-tabs">
+          <button class="ltab sel" data-ltab="about">About</button>
+          <button class="ltab" data-ltab="features">Features</button>
+          <button class="ltab" data-ltab="signin">Sign in</button>
+        </nav>
+      </header>
+
+      <div class="landing-body">
+        <!-- About -->
+        <div class="lpane" data-pane="about">
+          <div class="glass lcard">
+            <div class="hero-kicker">NCE &amp; CPCE study companion</div>
+            <h1 class="hero-h">Your journey toward <em>licensure</em> starts here.</h1>
+            <p class="hero-p">MyNCE helps aspiring counselors prepare for the National Counselor Examination — with daily questions, full practice quizzes, clinical vignettes, bite-size lessons, and progress tracking across all six NCE domains.</p>
+            <p class="hero-p">Use it on <b>iPhone and on the web</b> with one account: your streak, scores, and saved lessons stay in sync wherever you study.</p>
+            <div class="hero-cta">
+              <button class="btn-primary" data-goto="signup">Create your free account →</button>
+              <button class="btn-ghost" data-goto="signin">I already have an account</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Features -->
+        <div class="lpane hidden" data-pane="features">
+          <div class="glass lcard">
+            <div class="feat-grid" id="feat-grid"></div>
+          </div>
+        </div>
+
+        <!-- Sign in / Sign up -->
+        <div class="lpane hidden" data-pane="signin">
+          <div class="glass lcard auth-card">
+            <div class="auth-tabs">
+              <button class="auth-tab sel" data-mode="signin">Sign in</button>
+              <button class="auth-tab" data-mode="signup">Sign up</button>
+            </div>
+            <form id="auth-form" autocomplete="on">
+              <input class="field" id="auth-name" type="text" placeholder="Name (optional)" autocomplete="name" style="display:none" />
+              <input class="field" id="auth-email" type="email" placeholder="Enter email…" autocomplete="email" required />
+              <input class="field" id="auth-pass" type="password" placeholder="Enter password…" autocomplete="current-password" required />
+              <div class="auth-err" id="auth-err"></div>
+              <button class="btn-primary" id="auth-submit" type="submit">Sign in</button>
+            </form>
+            <div class="auth-alt" id="auth-alt"></div>
+          </div>
+        </div>
       </div>
-      <form id="auth-form" autocomplete="on">
-        <input class="field" id="auth-name" type="text" placeholder="Name (optional)" autocomplete="name" style="display:none" />
-        <input class="field" id="auth-email" type="email" placeholder="Enter email…" autocomplete="email" required />
-        <input class="field" id="auth-pass" type="password" placeholder="Enter password…" autocomplete="current-password" required />
-        <div class="auth-err" id="auth-err"></div>
-        <button class="btn-primary" id="auth-submit" type="submit">Sign in</button>
-      </form>
-      <div class="auth-alt" id="auth-alt"></div>
     </div>
-   </div>
   </section>
 
   <!-- App shell -->
@@ -54,6 +87,6 @@
   <!-- Sheet host -->
   <div id="sheet-host"></div>
 
-  <script type="module" src="js/app.js?v=2"></script>
+  <script type="module" src="js/app.js?v=4"></script>
 </body>
 </html>

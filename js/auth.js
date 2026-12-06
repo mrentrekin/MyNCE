@@ -1,8 +1,8 @@
 // Auth — email/password, matching the iOS app. Signing in with the same
 // credentials used in the app lands on the same users/{uid} document.
 
-import { auth } from "./firebase.js";
-import { Progress } from "./progress.js";
+import { auth } from "./firebase.js?v=4";
+import { Progress } from "./progress.js?v=4";
 import {
   signInWithEmailAndPassword,
   createUserWithEmailAndPassword,

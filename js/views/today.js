@@ -1,29 +1,34 @@
-import { Content, todaysQuestion, todaysQuote, todaysLesson } from "../data.js";
-import { Progress, todayKey } from "../progress.js";
-import { auth } from "../firebase.js";
-import { displayNameFor, signOut } from "../auth.js";
-import { domainTint } from "../domains.js";
-import { h, esc, ui, openSheet } from "../ui.js";
+import { Content, todaysQuestion, todaysQuote, todaysLesson } from "../data.js?v=4";
+import { Progress, todayKey } from "../progress.js?v=4";
+import { auth } from "../firebase.js?v=4";
+import { displayNameFor, signOut } from "../auth.js?v=4";
+import { domainTint } from "../domains.js?v=4";
+import { h, esc, ui, openSheet } from "../ui.js?v=4";
+import {
+  applyBackground, savedBackground, saveBackground,
+  backgroundOptions, sameChoice,
+} from "../background.js?v=4";
 
-function calendarStrip() {
-  const days = [];
-  const base = new Date();
-  base.setDate(base.getDate() - 3);
+// Compact month grid for the Calendar card: current month, today highlighted,
+// days with a recorded daily question marked complete.
+function monthGrid() {
+  const now = new Date();
+  const year = now.getFullYear();
+  const month = now.getMonth();
+  const startWeekday = new Date(year, month, 1).getDay();
+  const daysInMonth = new Date(year, month + 1, 0).getDate();
   const records = Progress.data.dailyQuestionRecords || {};
-  for (let i = 0; i < 14; i++) {
-    const d = new Date(base);
-    d.setDate(base.getDate() + i);
-    const key = todayKey(d);
-    const isToday = key === todayKey();
-    const wd = d.toLocaleDateString("en-US", { weekday: "narrow" });
-    days.push(`
-      <div class="cal-day ${isToday ? "today glass" : ""}" data-key="${key}">
-        <span class="wd">${wd}</span>
-        <span class="dn">${d.getDate()}</span>
-        <span class="dot ${records[key] ? "on" : ""}"></span>
-      </div>`);
+  const tKey = todayKey();
+  const wd = ["S", "M", "T", "W", "T", "F", "S"].map((w) => `<span class="cg-wd">${w}</span>`).join("");
+  const cells = [];
+  for (let i = 0; i < startWeekday; i++) cells.push(`<span class="cg-cell empty"></span>`);
+  for (let d = 1; d <= daysInMonth; d++) {
+    const key = todayKey(new Date(year, month, d));
+    const isToday = key === tKey;
+    const done = !!records[key];
+    cells.push(`<span class="cg-cell ${isToday ? "today" : ""} ${done ? "done" : ""}">${d}</span>`);
   }
-  return `<div class="cal-strip">${days.join("")}</div>`;
+  return `<div class="cal-grid"><div class="cg-head">${wd}</div><div class="cg-days">${cells.join("")}</div></div>`;
 }
 
 export function renderToday(container) {
@@ -43,24 +48,35 @@ export function renderToday(container) {
       </div>
       <button class="avatar" id="avatar-btn" aria-label="Profile">${ui("person", { size: 24, color: "#fff" })}</button>
     </div>
-    <div class="month">${month}</div>
-    ${calendarStrip()}
+
+    <div class="today-cards">
+      <div class="tcard glass">
+        <div class="tc-label">${ui("progress", { size: 16 })} ${esc(month)}</div>
+        ${monthGrid()}
+      </div>
+
+      ${dq ? `
+      <button class="tcard glass" id="daily-q">
+        <div class="tc-label ${didDaily ? "done" : ""}">${ui("quiz", { size: 16 })} Daily Question${didDaily ? " ✓" : ""}</div>
+        <div class="tc-body">${esc(dq.text)}</div>
+        <div class="tc-cta">${didDaily ? "Review" : "Answer"} →</div>
+      </button>` : `<div class="tcard glass"><div class="tc-label">${ui("quiz", { size: 16 })} Daily Question</div><div class="tc-body">Check back soon.</div></div>`}
+
+      ${dl ? `
+      <button class="tcard glass" id="daily-l">
+        <div class="tc-label">${ui("book", { size: 16 })} Daily Lesson</div>
+        <div class="tc-title">${esc(dl.title)}</div>
+        <div class="tc-body">${esc(dl.preview)}</div>
+        <div class="tc-cta">Read →</div>
+      </button>` : `<div class="tcard glass"><div class="tc-label">${ui("book", { size: 16 })} Daily Lesson</div><div class="tc-body">Check back soon.</div></div>`}
+    </div>
+
     ${q ? `
       <div class="quote-card glass">
         <div class="mark">&ldquo;</div>
         <div class="q">${esc(q.text)}</div>
         <div class="by">— ${esc(q.author || "Unknown")}</div>
       </div>` : ""}
-    ${dq ? `
-      <button class="daily-card glass" id="daily-q">
-        <span class="daily-badge ${didDaily ? "done" : ""}">${ui("quiz", { size: 16 })} Daily Question${didDaily ? " ✓" : ""}</span>
-        <div class="daily-preview">${esc(dq.text.slice(0, 170))}${dq.text.length > 170 ? "…" : ""}</div>
-      </button>` : ""}
-    ${dl ? `
-      <button class="daily-card glass" id="daily-l">
-        <span class="daily-badge">${ui("book", { size: 16 })} Daily Lesson</span>
-        <div class="daily-preview">${esc(dl.preview)}</div>
-      </button>` : ""}
   `;
 
   container.querySelector("#avatar-btn")?.addEventListener("click", openProfile);
@@ -168,6 +184,10 @@ function openProfile() {
           <span>Exam date</span>
           <input type="date" id="exam-date" value="${examDate}" style="border:none;background:none;font-size:15px" />
         </div>
+        <button class="settings-row" id="bg-row" style="width:100%;text-align:left;background:none">
+          <span>Background</span>
+          <span id="bg-current" style="color:var(--text-2);font-size:14px;display:inline-flex;align-items:center;gap:8px"></span>
+        </button>
         <div class="settings-row" style="border-bottom:none">
           <span>Synced to your account</span>
           <span style="color:var(--text-2);font-size:13px">web & app</span>
@@ -181,5 +201,61 @@ function openProfile() {
   el.querySelector("#exam-date").addEventListener("change", (e) => {
     Progress.setExamDate(e.target.value ? new Date(e.target.value + "T00:00:00") : null);
   });
+
+  const options = backgroundOptions(Content.backgrounds);
+  const bgCurrent = el.querySelector("#bg-current");
+  const paintCurrent = () => {
+    const cur = savedBackground(user?.uid);
+    const match = options.find((o) => sameChoice(o, cur)) || options[0];
+    bgCurrent.innerHTML = `${esc(match.name)} <span style="color:var(--text-3)">›</span>`;
+  };
+  paintCurrent();
+  el.querySelector("#bg-row").addEventListener("click", () => openBackgroundPicker(user, paintCurrent));
+
   el.querySelector("#p-signout").addEventListener("click", async () => { close(); await signOut(); });
+}
+
+// ---- Background picker ----
+function openBackgroundPicker(user, onChange) {
+  const options = backgroundOptions(Content.backgrounds);
+  const cur = savedBackground(user?.uid);
+
+  const swatch = (o) => {
+    const style = o.type === "photo"
+      ? `background-image:url('${o.url}');background-size:cover;background-position:center`
+      : `background-image:radial-gradient(60% 60% at 20% 15%,#fde3bf,transparent),radial-gradient(60% 60% at 85% 20%,#d4d4fa,transparent),linear-gradient(160deg,#fde3bf,#d7d6f6 50%,#bfe0f5)`;
+    const sel = sameChoice(o, cur);
+    return `<button class="bg-swatch ${sel ? "sel" : ""}" data-id="${esc(o.id)}" style="${style}">
+      <span class="bg-name">${esc(o.name)}</span>
+      ${sel ? `<span class="bg-check">✓</span>` : ""}
+    </button>`;
+  };
+
+  const { el, close } = openSheet(`
+    <div class="sheet-head">
+      <span style="width:54px"></span>
+      <span class="sheet-title">Background</span>
+      <button class="pill" id="bg-close">Done</button>
+    </div>
+    <div class="sheet-body">
+      <p style="color:var(--text-2);font-size:14px;margin:6px 0 14px">Choose a backdrop for your study space. Saved to this browser.</p>
+      <div class="bg-grid">${options.map(swatch).join("")}</div>
+    </div>
+  `);
+  el.querySelector(".sheet").classList.add("full");
+  el.querySelector("#bg-close").addEventListener("click", close);
+  el.querySelectorAll(".bg-swatch").forEach((b) =>
+    b.addEventListener("click", () => {
+      const choice = options.find((o) => o.id === b.dataset.id);
+      if (!choice) return;
+      saveBackground(user?.uid, choice);
+      applyBackground(choice);
+      el.querySelectorAll(".bg-swatch").forEach((x) => {
+        x.classList.toggle("sel", x === b);
+        const chk = x.querySelector(".bg-check");
+        if (x === b && !chk) x.insertAdjacentHTML("beforeend", `<span class="bg-check">✓</span>`);
+        if (x !== b && chk) chk.remove();
+      });
+      onChange && onChange();
+    }));
 }

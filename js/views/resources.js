@@ -1,5 +1,5 @@
-import { Content, youtubeId, youtubeThumb } from "../data.js";
-import { esc, ui, openSheet } from "../ui.js";
+import { Content, youtubeId, youtubeThumb } from "../data.js?v=4";
+import { esc, ui, openSheet } from "../ui.js?v=4";
 
 let tab = "youtube";
 

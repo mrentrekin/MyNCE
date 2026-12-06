@@ -1,7 +1,7 @@
-import { Content } from "../data.js";
-import { Progress } from "../progress.js";
-import { DOMAIN_ORDER, domainFor, domainGradient, domainTint, iconSvg } from "../domains.js";
-import { esc, ui, ringSvg, fmtTime } from "../ui.js";
+import { Content } from "../data.js?v=4";
+import { Progress } from "../progress.js?v=4";
+import { DOMAIN_ORDER, domainFor, domainGradient, domainTint, iconSvg } from "../domains.js?v=4";
+import { esc, ui, ringSvg, fmtTime } from "../ui.js?v=4";
 
 const LETTERS = ["A", "B", "C", "D", "E"];
 

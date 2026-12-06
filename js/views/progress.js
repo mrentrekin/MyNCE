@@ -1,6 +1,6 @@
-import { Progress } from "../progress.js";
-import { DOMAIN_NAMES_ALPHA, domainFor, iconSvg } from "../domains.js";
-import { esc, ringSvg } from "../ui.js";
+import { Progress } from "../progress.js?v=4";
+import { DOMAIN_NAMES_ALPHA, domainFor, iconSvg } from "../domains.js?v=4";
+import { esc, ringSvg } from "../ui.js?v=4";
 
 export function renderProgress(container) {
   const p = Progress.data;

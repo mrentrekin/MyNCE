@@ -1,13 +1,14 @@
 // App shell: boot, auth gate, tab routing, content loading.
 
-import { onAuth, signIn, signUp, friendlyAuthError } from "./auth.js";
-import { loadAllContent, Content } from "./data.js";
-import { ui } from "./ui.js";
-import { renderToday } from "./views/today.js";
-import { renderQuiz } from "./views/quiz.js";
-import { renderLearn } from "./views/learn.js";
-import { renderProgress } from "./views/progress.js";
-import { renderResources } from "./views/resources.js";
+import { onAuth, signIn, signUp, friendlyAuthError } from "./auth.js?v=4";
+import { loadAllContent, Content } from "./data.js?v=4";
+import { ui } from "./ui.js?v=4";
+import { applyBackground, savedBackground } from "./background.js?v=4";
+import { renderToday } from "./views/today.js?v=4";
+import { renderQuiz } from "./views/quiz.js?v=4";
+import { renderLearn } from "./views/learn.js?v=4";
+import { renderProgress } from "./views/progress.js?v=4";
+import { renderResources } from "./views/resources.js?v=4";
 
 const TABS = [
   { id: "today", label: "Today", icon: "home", render: renderToday },
@@ -55,8 +56,49 @@ export function refreshCurrent() {
   if (contentReady && tab) tab.render(el(`view-${currentTab}`));
 }
 
+// ---- landing (About / Features / Sign in) ----
+const FEATURES = [
+  { icon: "quiz", title: "Daily Question", desc: "A fresh board-style question every day to build your streak." },
+  { icon: "home", title: "Practice Quizzes", desc: "Timed or untimed sets by domain, with instant rationales." },
+  { icon: "book", title: "Clinical Vignettes", desc: "Work through realistic cases card by card." },
+  { icon: "book", title: "Lessons", desc: "Concise lessons across all six NCE domains — save your favorites." },
+  { icon: "progress", title: "Progress", desc: "Track accuracy overall and per domain as you go." },
+  { icon: "resources", title: "Resources", desc: "Curated videos and podcasts to reinforce the material." },
+];
+
+function showLandingPane(name) {
+  document.querySelectorAll(".lpane").forEach((p) => p.classList.toggle("hidden", p.dataset.pane !== name));
+  document.querySelectorAll(".ltab").forEach((t) => t.classList.toggle("sel", t.dataset.ltab === name));
+}
+
+function setupLanding() {
+  // feature cards
+  const grid = el("feat-grid");
+  if (grid) {
+    grid.innerHTML = FEATURES.map((f) => `
+      <div class="feat">
+        <span class="feat-ic">${ui(f.icon, { size: 22 })}</span>
+        <div class="feat-t">${f.title}</div>
+        <div class="feat-d">${f.desc}</div>
+      </div>`).join("");
+  }
+  // top tabs
+  document.querySelectorAll(".ltab").forEach((t) =>
+    t.addEventListener("click", () => showLandingPane(t.dataset.ltab)));
+  // CTAs that jump to the sign-in pane (optionally in signup mode)
+  document.querySelectorAll("[data-goto]").forEach((b) =>
+    b.addEventListener("click", () => {
+      const target = b.dataset.goto; // "signin" | "signup"
+      showLandingPane("signin");
+      setAuthMode(target === "signup" ? "signup" : "signin");
+    }));
+}
+
 // ---- auth gate UI ----
 let authMode = "signin";
+let applyAuthMode = () => {};
+function setAuthMode(mode) { authMode = mode; applyAuthMode(); }
+
 function setupAuthGate() {
   const form = el("auth-form");
   const nameField = el("auth-name");
@@ -77,6 +119,7 @@ function setupAuthGate() {
       : `New here? <b data-mode="signup">Create an account</b>`;
     errEl.textContent = "";
   }
+  applyAuthMode = applyMode;
 
   document.querySelectorAll(".auth-tab").forEach((t) =>
     t.addEventListener("click", () => { authMode = t.dataset.mode; applyMode(); }));
@@ -106,15 +149,16 @@ function setupAuthGate() {
 }
 
 function showWelcome() {
-  el("bg").classList.add("photo");
+  applyBackground({ type: "photo", url: "assets/welcome-bg.jpg" });
   el("welcome").classList.remove("hidden");
   el("app").classList.add("hidden");
+  showLandingPane("about");
 }
 
 async function showApp(user) {
   el("welcome").classList.add("hidden");
   el("app").classList.remove("hidden");
-  el("bg").classList.remove("photo"); // mesh gradient inside the app
+  applyBackground(savedBackground(user?.uid)); // user's chosen background (or default gradient)
   window.__user = user;
   if (!contentReady) {
     try {
@@ -130,6 +174,7 @@ async function showApp(user) {
 
 function boot() {
   buildTabBar();
+  setupLanding();
   setupAuthGate();
   let first = true;
   onAuth(async (user) => {
