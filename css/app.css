@@ -163,15 +163,16 @@ button.tcard:active { transform: scale(.97); }
 .tc-body { font-size: 13.5px; color: var(--text-2); line-height: 1.45; margin-top: 8px; flex: 1 1 auto; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 6; -webkit-box-orient: vertical; }
 .tc-cta { font-size: 13px; font-weight: 700; color: var(--text); margin-top: 10px; flex: 0 0 auto; }
 
-/* month grid inside the Calendar card */
-.cal-grid { margin-top: 10px; display: flex; flex-direction: column; gap: 3px; }
+/* month grid inside the Calendar card — fills the card */
+.cal-grid { margin-top: 10px; display: flex; flex-direction: column; gap: 4px; flex: 1 1 auto; min-height: 0; }
 .cg-head, .cg-days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 2px; }
-.cg-days { grid-auto-rows: 23px; }
-.cg-wd { font-size: 9px; font-weight: 700; color: var(--text-3); text-align: center; }
-.cg-cell { aspect-ratio: auto; height: 23px; min-width: 0; display: flex; align-items: center; justify-content: center; font-size: 11px; color: var(--text); border-radius: 7px; position: relative; }
+.cg-head { flex: 0 0 auto; }
+.cg-days { flex: 1 1 auto; min-height: 0; grid-auto-rows: 1fr; }
+.cg-wd { font-size: 10px; font-weight: 700; color: var(--text-3); text-align: center; }
+.cg-cell { aspect-ratio: auto; min-width: 0; display: flex; align-items: center; justify-content: center; font-size: 13px; color: var(--text); border-radius: 10px; position: relative; }
 .cg-cell.empty { visibility: hidden; }
 .cg-cell.today { background: var(--ink); color: #fff; font-weight: 700; }
-.cg-cell.done:not(.today)::after { content: ""; position: absolute; bottom: 1px; left: 50%; transform: translateX(-50%); width: 4px; height: 4px; border-radius: 50%; background: var(--ok-green); }
+.cg-cell.done:not(.today)::after { content: ""; position: absolute; bottom: 3px; left: 50%; transform: translateX(-50%); width: 5px; height: 5px; border-radius: 50%; background: var(--ok-green); }
 
 .quote-card { border-radius: var(--r-card); padding: 18px; text-align: center; margin-top: 16px; font-family: "Cormorant Garamond", Georgia, serif; }
 .quote-card .mark { font-size: 30px; line-height: 1; color: var(--text-3); }
