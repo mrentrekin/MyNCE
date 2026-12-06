@@ -154,7 +154,16 @@ h1.title { font-size: 34px; font-weight: 800; letter-spacing: -0.02em; }
 /* three square cards: Calendar / Daily Question / Daily Lesson */
 .today-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin: 18px 0 4px; }
 .tcard { aspect-ratio: 1 / 1; border-radius: var(--r-card); padding: 16px; display: flex; flex-direction: column; text-align: left; width: 100%; overflow: hidden; }
+/* glassier treatment: more translucent, stronger frost, sheen + rim highlight */
+.tcard, .quote-card {
+  background: linear-gradient(140deg, rgba(255,255,255,0.46), rgba(255,255,255,0.14));
+  -webkit-backdrop-filter: blur(32px) saturate(185%);
+  backdrop-filter: blur(32px) saturate(185%);
+  border: 1px solid rgba(255,255,255,0.65);
+  box-shadow: 0 10px 34px rgba(0,0,0,0.12), inset 0 1px 0 rgba(255,255,255,0.75), inset 0 0 0 0.5px rgba(255,255,255,0.25);
+}
 button.tcard { transition: transform .12s; }
+button.tcard:hover { background: linear-gradient(140deg, rgba(255,255,255,0.56), rgba(255,255,255,0.2)); }
 button.tcard:active { transform: scale(.97); }
 .tc-label { display: inline-flex; align-items: center; gap: 7px; font-size: 13px; font-weight: 700; color: var(--text); flex: 0 0 auto; }
 .tc-label svg { width: 16px; height: 16px; }
