@@ -1,8 +1,8 @@
-import { Content } from "../data.js?v=4";
-import { Progress } from "../progress.js?v=4";
-import { DOMAIN_ORDER, domainFor, domainTint, iconSvg } from "../domains.js?v=4";
-import { esc, ui, openSheet } from "../ui.js?v=4";
-import { openLesson } from "./today.js?v=4";
+import { Content } from "../data.js?v=7";
+import { Progress } from "../progress.js?v=7";
+import { DOMAIN_ORDER, domainFor, domainTint, iconSvg } from "../domains.js?v=7";
+import { esc, ui, openSheet } from "../ui.js?v=7";
+import { openLesson } from "./today.js?v=7";
 
 let selectedDomain = null; // null = all
 let searchTerm = "";

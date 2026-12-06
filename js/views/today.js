@@ -1,13 +1,13 @@
-import { Content, todaysQuestion, todaysQuote, todaysLesson } from "../data.js?v=4";
-import { Progress, todayKey } from "../progress.js?v=4";
-import { auth } from "../firebase.js?v=4";
-import { displayNameFor, signOut } from "../auth.js?v=4";
-import { domainTint } from "../domains.js?v=4";
-import { h, esc, ui, openSheet } from "../ui.js?v=4";
+import { Content, todaysQuestion, todaysQuote, todaysLesson } from "../data.js?v=7";
+import { Progress, todayKey } from "../progress.js?v=7";
+import { auth } from "../firebase.js?v=7";
+import { displayNameFor, signOut } from "../auth.js?v=7";
+import { domainTint } from "../domains.js?v=7";
+import { h, esc, ui, openSheet } from "../ui.js?v=7";
 import {
   applyBackground, savedBackground, saveBackground,
   backgroundOptions, sameChoice,
-} from "../background.js?v=4";
+} from "../background.js?v=7";
 
 // Compact month grid for the Calendar card: current month, today highlighted,
 // days with a recorded daily question marked complete.
@@ -49,6 +49,13 @@ export function renderToday(container) {
       <button class="avatar" id="avatar-btn" aria-label="Profile">${ui("person", { size: 24, color: "#fff" })}</button>
     </div>
 
+    ${q ? `
+      <div class="quote-card glass">
+        <div class="mark">&ldquo;</div>
+        <div class="q">${esc(q.text)}</div>
+        <div class="by">— ${esc(q.author || "Unknown")}</div>
+      </div>` : ""}
+
     <div class="today-cards">
       <div class="tcard glass">
         <div class="tc-label">${ui("progress", { size: 16 })} ${esc(month)}</div>
@@ -70,13 +77,6 @@ export function renderToday(container) {
         <div class="tc-cta">Read →</div>
       </button>` : `<div class="tcard glass"><div class="tc-label">${ui("book", { size: 16 })} Daily Lesson</div><div class="tc-body">Check back soon.</div></div>`}
     </div>
-
-    ${q ? `
-      <div class="quote-card glass">
-        <div class="mark">&ldquo;</div>
-        <div class="q">${esc(q.text)}</div>
-        <div class="by">— ${esc(q.author || "Unknown")}</div>
-      </div>` : ""}
   `;
 
   container.querySelector("#avatar-btn")?.addEventListener("click", openProfile);

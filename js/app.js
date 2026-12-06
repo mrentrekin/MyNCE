@@ -1,14 +1,14 @@
 // App shell: boot, auth gate, tab routing, content loading.
 
-import { onAuth, signIn, signUp, friendlyAuthError } from "./auth.js?v=4";
-import { loadAllContent, Content } from "./data.js?v=4";
-import { ui } from "./ui.js?v=4";
-import { applyBackground, savedBackground } from "./background.js?v=4";
-import { renderToday } from "./views/today.js?v=4";
-import { renderQuiz } from "./views/quiz.js?v=4";
-import { renderLearn } from "./views/learn.js?v=4";
-import { renderProgress } from "./views/progress.js?v=4";
-import { renderResources } from "./views/resources.js?v=4";
+import { onAuth, signIn, signUp, friendlyAuthError } from "./auth.js?v=7";
+import { loadAllContent, Content } from "./data.js?v=7";
+import { ui } from "./ui.js?v=7";
+import { applyBackground, savedBackground } from "./background.js?v=7";
+import { renderToday } from "./views/today.js?v=7";
+import { renderQuiz } from "./views/quiz.js?v=7";
+import { renderLearn } from "./views/learn.js?v=7";
+import { renderProgress } from "./views/progress.js?v=7";
+import { renderResources } from "./views/resources.js?v=7";
 
 const TABS = [
   { id: "today", label: "Today", icon: "home", render: renderToday },

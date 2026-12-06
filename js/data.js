@@ -2,7 +2,7 @@
 // mappers in MyNCE/Resources/ContentStore.swift (field names, option
 // flattening, daily rotation) so web shows identical content to the app.
 
-import { db } from "./firebase.js?v=4";
+import { db } from "./firebase.js?v=7";
 import {
   collection,
   getDocs,
