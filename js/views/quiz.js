@@ -1,7 +1,7 @@
-import { Content } from "../data.js?v=7";
-import { Progress } from "../progress.js?v=7";
-import { DOMAIN_ORDER, domainFor, domainGradient, domainTint, iconSvg } from "../domains.js?v=7";
-import { esc, ui, ringSvg, fmtTime } from "../ui.js?v=7";
+import { Content } from "../data.js?v=11";
+import { Progress } from "../progress.js?v=11";
+import { DOMAIN_ORDER, domainFor, domainGradient, domainTint, iconSvg } from "../domains.js?v=11";
+import { esc, ui, ringSvg, fmtTime } from "../ui.js?v=11";
 
 const LETTERS = ["A", "B", "C", "D", "E"];
 
@@ -41,7 +41,7 @@ export function renderQuiz(container) {
   ];
 
   container.innerHTML = `
-    <div class="scroll-pad" style="padding-bottom:160px">
+    <div class="scroll-pad" style="padding-bottom:210px">
       <h1 class="title">Quiz</h1>
       <p class="sub">Pick a mode and begin. Bank: ${bank} questions.</p>
 

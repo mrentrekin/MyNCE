@@ -1,13 +1,13 @@
-import { Content, todaysQuestion, todaysQuote, todaysLesson } from "../data.js?v=7";
-import { Progress, todayKey } from "../progress.js?v=7";
-import { auth } from "../firebase.js?v=7";
-import { displayNameFor, signOut } from "../auth.js?v=7";
-import { domainTint } from "../domains.js?v=7";
-import { h, esc, ui, openSheet } from "../ui.js?v=7";
+import { Content, todaysQuestion, todaysQuote, todaysLesson } from "../data.js?v=11";
+import { Progress, todayKey } from "../progress.js?v=11";
+import { auth } from "../firebase.js?v=11";
+import { displayNameFor, signOut } from "../auth.js?v=11";
+import { domainTint } from "../domains.js?v=11";
+import { h, esc, ui, openSheet } from "../ui.js?v=11";
 import {
   applyBackground, savedBackground, saveBackground,
   backgroundOptions, sameChoice,
-} from "../background.js?v=7";
+} from "../background.js?v=11";
 
 // Compact month grid for the Calendar card: current month, today highlighted,
 // days with a recorded daily question marked complete.

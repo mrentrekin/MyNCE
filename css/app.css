@@ -225,9 +225,10 @@ button.tcard:active { transform: scale(.97); }
 .sq.small { min-height: 72px; }
 .sq.dom.sel { background: var(--dom-grad); }
 
-/* bottom action bar (quiz setup) */
-.bottom-bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 25; padding: 12px var(--pad) calc(12px + env(safe-area-inset-bottom)); background: linear-gradient(to top, #fff 60%, rgba(255,255,255,0)); max-width: 760px; margin: 0 auto; }
-.bottom-bar .summary { font-size: 14px; color: var(--text-2); text-align: center; margin-bottom: 10px; }
+/* bottom action bar (quiz setup) — floats above the tab bar, not behind it */
+.bottom-bar { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(92px + env(safe-area-inset-bottom)); z-index: 26; width: min(92vw, 420px); padding: 0; }
+.bottom-bar .summary { font-size: 14px; color: var(--text-2); text-align: center; margin-bottom: 10px; text-shadow: 0 1px 10px rgba(255,255,255,.7); }
+.bottom-bar .btn-primary { box-shadow: 0 12px 32px rgba(0,0,0,.28); }
 
 /* ---- quiz taking ---- */
 .q-topbar { display: flex; align-items: center; justify-content: space-between; padding: 10px 0 6px; }

@@ -2,8 +2,8 @@
 // Resources/ProgressStore.swift. Reads/writes the same users/{uid} document the
 // iOS app uses, so progress syncs across devices for one account.
 
-import { db } from "./firebase.js?v=7";
-import { DOMAIN_NAMES_ALPHA } from "./domains.js?v=7";
+import { db } from "./firebase.js?v=11";
+import { DOMAIN_NAMES_ALPHA } from "./domains.js?v=11";
 import {
   doc,
   getDoc,
